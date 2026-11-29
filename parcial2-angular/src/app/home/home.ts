@@ -23,6 +23,7 @@ export class Home implements OnInit {
 
   personajes: any[] = [];
   filtrados: any[] = [];
+  especieSeleccionada = '';
   busqueda = '';
   errorApi = '';
 
@@ -166,7 +167,8 @@ cargarPersonajes() {
 
   buscar() {
     this.filtrados = this.personajes.filter(p =>
-      p.name.toLowerCase().includes(this.busqueda.toLowerCase())
+      p.name.toLowerCase().includes(this.busqueda.toLowerCase()) && 
+      (this.especieSeleccionada === '' || p.species === this.especieSeleccionada)
     );
   }
 

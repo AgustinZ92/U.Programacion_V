@@ -35,8 +35,17 @@
     [(ngModel)]="busqueda"
     (input)="buscar()"
     placeholder="Buscar personaje"
-    class="text-white w-full p-[15px] mt-5 mb-[30px] border-none rounded-[15px] text-xl box-border"
+    class="border-red-500 text-white w-full p-[15px] mt-5 mb-[30px] rounded-[15px] text-xl box-border" //no me funciono el colocar el borde o contorno de un color.
   >
+  <select
+  [(ngModel)]="especieSeleccionada"
+  (change)="buscar()"
+  class="text-white w-full p-[15px] mb-[30px] rounded-[15px] text-xl box-border bg-[#282828]"
+>
+  <option value="">Todas las etnias</option>
+  <option value="Human">Humano</option>
+  <option value="Alien">Alien</option>
+</select>
 
   @if (errorApi) {
     <div class="bg-red-100 text-red-700 p-4 rounded-lg mb-5">
