@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectorRef, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -12,13 +12,14 @@ import { FirestoreService } from '../services/firestore';
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
-export class Home {
+export class Home implements OnInit {
   favoritos: any[] = [];
   cargandoFavoritos = false;
   firestoreService = inject(FirestoreService);
   http = inject(HttpClient);
   authService = inject(AuthService);
   router = inject(Router);
+  cdr= inject(ChangeDetectorRef);
 
   personajes: any[] = [];
   filtrados: any[] = [];
@@ -26,6 +27,10 @@ export class Home {
   errorApi = '';
 
   constructor() {
+  }
+
+  ngOnInit(): void{
+    console.log('Funca');
     this.cargarPersonajes();
     this.cargarFavoritos();
   }
@@ -41,6 +46,7 @@ export class Home {
     alert('Error al cargar los favoritos');
   } finally {
     this.cargandoFavoritos = false;
+    this.cdr.markForCheck();
   }
 }
 
@@ -91,10 +97,11 @@ async eliminarFavorito(favorito: any) {
     await this.firestoreService.eliminarPersonaje(
       favorito.id
     );
-
+    
     this.favoritos = this.favoritos.filter(
       f => f.id !== favorito.id
     );
+    this.cdr.markForCheck();
 
     alert('Favorito eliminado correctamente');
 
@@ -123,6 +130,7 @@ async cambiarEstado(favorito: any) {
     );
 
     favorito.estado = nuevoEstado;
+    this.cdr.markForCheck();
 
     alert('Favorito actualizado correctamente');
 
@@ -133,27 +141,25 @@ async cambiarEstado(favorito: any) {
 
   }
 }
-  cargarPersonajes() {
 
+cargarPersonajes() {
   this.http
     .get<any>('https://rickandmortyapi.com/api/character')
     .subscribe({
 
       next: data => {
-
         this.personajes = data.results;
         this.filtrados = data.results;
-
+        this.cdr.markForCheck(); //El responsable de que no funcionara el OnInit, faltaba este 
       },
 
       error: error => {
-
         console.error(error);
-
         this.errorApi =
           'No se pudieron cargar los personajes.';
-
+          
       }
+
 
     });
 }
