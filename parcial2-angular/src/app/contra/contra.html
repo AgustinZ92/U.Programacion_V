@@ -1,0 +1,56 @@
+<div class="bg-[#191919] min-h-screen p-5 box-border">
+
+  <div class="bg-[#282828] p-6 rounded-[20px] border border-[#00ff6e] max-w-xl mx-auto mt-10">
+
+    <h1 class="text-[#00ff6e] text-3xl font-bold mb-6">
+      Cambiar contraseña
+    </h1>
+
+    <p class="text-white mb-5">
+      Ingresá tu contraseña actual y luego escribí la nueva contraseña.
+    </p>
+
+    <input
+      type="password"
+      [(ngModel)]="passwordActual"
+      placeholder="Contraseña actual"
+      class="text-white bg-[#191919] w-full p-4 mb-4 rounded-xl border border-gray-600 box-border"
+    />
+
+    <input
+      type="password"
+      [(ngModel)]="nuevaPassword"
+      placeholder="Nueva contraseña"
+      class="text-white bg-[#191919] w-full p-4 mb-4 rounded-xl border border-gray-600 box-border"
+    />
+
+    <input
+      type="password"
+      [(ngModel)]="confirmarPassword"
+      placeholder="Confirmar nueva contraseña"
+      class="text-white bg-[#191919] w-full p-4 mb-4 rounded-xl border border-gray-600 box-border"
+    />
+
+    <button
+      (click)="cambiarPassword()"
+      class="bg-green-600 hover:bg-green-700 text-white w-full p-3 rounded-xl font-semibold mb-4"
+    >
+      Actualizar contraseña
+    </button>
+
+    @if (mensaje !== '') {
+      <p class="text-white mb-4">
+        {{ mensaje }}
+      </p>
+    }
+
+    <button
+      (click)="volver()"
+      class="bg-[#404040] hover:bg-[#505050] text-white w-full p-3 rounded-xl font-semibold"
+    >
+      Volver
+    </button>
+
+  </div>
+
+</div>

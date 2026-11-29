@@ -23,6 +23,13 @@
       Registrarse
     </a>
 
+    <a
+      href="/contra"
+      class="ml-3 inline-block rounded-lg bg-green-600 px-5 py-2.5 font-semibold text-white hover:bg-green-800 transition"
+    >
+      Cambiar Contraseña
+    </a>
+
   </header>
 
   <h1
@@ -35,8 +42,9 @@
     [(ngModel)]="busqueda"
     (input)="buscar()"
     placeholder="Buscar personaje"
-    class="border-red-500 text-white w-full p-[15px] mt-5 mb-[30px] rounded-[15px] text-xl box-border" //no me funciono el colocar el borde o contorno de un color.
-  >
+    class="text-white w-full p-[15px] mt-5 mb-[30px] rounded-[15px] text-xl box-border"> 
+    <!--no me funciono el colocar el borde o contorno de un color.
+  -->
   <select
   [(ngModel)]="especieSeleccionada"
   (change)="buscar()"

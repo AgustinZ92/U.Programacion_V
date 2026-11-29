@@ -9,21 +9,41 @@ import {
   doc
 } from '@angular/fire/firestore';
 
+import { Auth } from '@angular/fire/auth';
+
 @Injectable({
   providedIn: 'root'
 })
 export class FirestoreService {
 
   private firestore = inject(Firestore);
+  private auth = inject(Auth);
 
-  private personajesRef = collection(this.firestore, 'personajes');
+  private obtenerColeccionFavoritos() {
+    const usuario = this.auth.currentUser;
+
+    if (!usuario) {
+      throw new Error('No hay un usuario autenticado');
+    }
+
+    return collection(
+      this.firestore,
+      'usuarios',
+      usuario.uid,
+      'favoritos'
+    );
+  }
 
   crearPersonaje(personaje: any) {
-    return addDoc(this.personajesRef, personaje);
+    const favoritosRef = this.obtenerColeccionFavoritos();
+
+    return addDoc(favoritosRef, personaje);
   }
 
   async obtenerPersonajes() {
-    const snapshot = await getDocs(this.personajesRef);
+    const favoritosRef = this.obtenerColeccionFavoritos();
+
+    const snapshot = await getDocs(favoritosRef);
 
     return snapshot.docs.map(documento => ({
       id: documento.id,
@@ -32,13 +52,37 @@ export class FirestoreService {
   }
 
   actualizarPersonaje(id: string, datos: any) {
-    const personajeRef = doc(this.firestore, 'personajes', id);
+    const usuario = this.auth.currentUser;
+
+    if (!usuario) {
+      throw new Error('No hay un usuario autenticado');
+    }
+
+    const personajeRef = doc(
+      this.firestore,
+      'usuarios',
+      usuario.uid,
+      'favoritos',
+      id
+    );
 
     return updateDoc(personajeRef, datos);
   }
 
   eliminarPersonaje(id: string) {
-    const personajeRef = doc(this.firestore, 'personajes', id);
+    const usuario = this.auth.currentUser;
+
+    if (!usuario) {
+      throw new Error('No hay un usuario autenticado');
+    }
+
+    const personajeRef = doc(
+      this.firestore,
+      'usuarios',
+      usuario.uid,
+      'favoritos',
+      id
+    );
 
     return deleteDoc(personajeRef);
   }

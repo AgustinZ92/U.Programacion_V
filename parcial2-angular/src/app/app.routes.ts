@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-
+import { Contra } from './contra/contra';
 import { Home } from './home/home';
 import { Login } from './login/login';
 import { Registrar } from './registrar/registrar';
@@ -22,6 +22,10 @@ export const routes: Routes = [
   {
     path: 'registrar',
     component: Registrar
+  },
+  {
+    path: 'contra',
+    component: Contra
   },
 
   {

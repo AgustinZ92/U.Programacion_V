@@ -3,7 +3,10 @@ import {
   Auth,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
-  signOut
+  signOut,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
+  updatePassword
 } from '@angular/fire/auth';
 
 @Injectable({
@@ -24,4 +27,23 @@ export class AuthService {
   logout() {
     return signOut(this.auth);
   }
+
+
+async cambiarPassword(passwordActual: string, nuevaPassword: string) {
+  const usuario = this.auth.currentUser;
+
+  if(!usuario || !usuario.email){
+    throw new Error('No hay usuario iniciado');
+  }
+
+  const credencial = EmailAuthProvider.credential(
+    usuario.email,
+    passwordActual
+  );
+
+  await reauthenticateWithCredential(usuario, credencial);
+
+  return updatePassword(usuario, nuevaPassword);
+  
+}
 }
